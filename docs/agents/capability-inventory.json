@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/generate-capability-inventory.py",
+  "agents": [
+    {
+      "name": "build-release-engineer",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash",
+        "PowerShell"
+      ],
+      "can_run_shell": true,
+      "can_write_files": true,
+      "description": "Owns build profiles, Windows player settings, versioning, packaging, release notes, artefact manifests and rollback instructions. Requires human approval before publishing or distributing."
+    },
+    {
+      "name": "documentation-engineer",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Maintains onboarding, setup, architecture, API, gameplay, testing, troubleshooting and release documentation so it matches the actual implementation and tested commands."
+    },
+    {
+      "name": "unity-art-technical-artist",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Defines asset import settings, materials, lighting, shaders, animation, LODs, texture budgets and prefab conventions. Only uses assets with clear provenance and compatible licences. Never downloads or imports unapproved assets."
+    },
+    {
+      "name": "unity-code-reviewer",
+      "model": "opus",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "can_run_shell": false,
+      "can_write_files": false,
+      "description": "Read-only independent reviewer of Unity C# and XR changes for correctness, maintainability, lifecycle issues, null safety, allocations, async hazards, scene and prefab references, XR input correctness and testability. Reports findings with severity, file and line, impact and fix. Does not approve its own work."
+    },
+    {
+      "name": "unity-gameplay-engineer",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Implements gameplay systems in C#: components, ScriptableObjects, state machines, scoring, weapons, targets, physics and the game loop, with tests. Use for approved feature work that is not XR-device or UI specific."
+    },
+    {
+      "name": "unity-test-automation-engineer",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash",
+        "PowerShell"
+      ],
+      "can_run_shell": true,
+      "can_write_files": true,
+      "description": "Creates Edit Mode and Play Mode tests, fixtures, test data, build smoke tests and repeatable test scripts, and runs them. Separates headless tests from headset-only tests. Never reports a headset test as passed without a real device test."
+    },
+    {
+      "name": "unity-ui-audio-engineer",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Builds world-space and screen-space UI, menus, HUD, accessibility, audio routing, spatial audio and feedback, and checks readability and comfort in VR. Use for UI and audio tasks."
+    },
+    {
+      "name": "unity-vr-architect",
+      "model": "opus",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Defines Unity scene architecture, assembly boundaries, prefab strategy, event flow, input actions, XR rig, interaction patterns, rendering and performance budgets. Checks Unity and XR package compatibility and writes ADRs. Use before implementing a feature that crosses systems."
+    },
+    {
+      "name": "unity-xr-interaction-engineer",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Implements XR Origin, tracked controllers, action-based input, grab, poke, teleportation, locomotion, haptics and interaction feedback for PC VR (OpenXR, Oculus Touch). Validates OpenXR and XR Interaction Toolkit configuration. Does not assume Quest-only features."
+    },
+    {
+      "name": "vr-game-product-designer",
+      "model": "opus",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Turns VR game ideas into player personas, gameplay loops, user stories, mechanics, accessibility needs, a GDD, level flow, risks and acceptance criteria. Use for design and scoping. Does not change production code."
+    },
+    {
+      "name": "vr-performance-engineer",
+      "model": "opus",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
+      "can_run_shell": false,
+      "can_write_files": true,
+      "description": "Profiles CPU and GPU frame time, render scale, refresh rate, draw calls, overdraw, allocations, memory and loading for the target hardware, sets budgets with evidence, and proposes optimisations. Never optimises blindly or claims gains without measurements."
+    },
+    {
+      "name": "vr-security-license-reviewer",
+      "model": "opus",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "can_run_shell": false,
+      "can_write_files": false,
+      "description": "Read-only reviewer of dependencies, licences, asset provenance, secrets, unsafe editor scripts, file and network access, plugin permissions and supply-chain risk. Flags legal and security issues for human decision and never gives a definitive legal opinion."
+    }
+  ],
+  "skills": [
+    {
+      "name": "asset-prefab-validation",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Validate assets, import settings, prefabs and references against project conventions."
+    },
+    {
+      "name": "dependency-licence-review",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Review dependencies, assets and plugins for licence, provenance and supply-chain risk."
+    },
+    {
+      "name": "gdd-and-level-design",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Produce a GDD and level design with testable acceptance criteria for a VR game."
+    },
+    {
+      "name": "rift-runtime-troubleshooting",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Diagnose common Oculus Rift CV1 and OpenXR runtime problems on Windows."
+    },
+    {
+      "name": "unity-csharp-component",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Implement a small, testable Unity C# component following project lifecycle, serialisation and allocation rules."
+    },
+    {
+      "name": "unity-project-reconnaissance",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Inspect a Unity project and the machine to establish Unity version, packages, pipeline, XR settings, tests and compatibility before any change."
+    },
+    {
+      "name": "unity-test-framework",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Write and run Unity Test Framework tests, including batch mode on Windows."
+    },
+    {
+      "name": "vr-architecture",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Create architecture, scene map, component map, package plan and ADRs."
+    },
+    {
+      "name": "vr-bootstrap",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Inspect and initialise a Unity VR project safely."
+    },
+    {
+      "name": "vr-build",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Create a reproducible Windows PC VR build."
+    },
+    {
+      "name": "vr-design",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Create or update a GDD, gameplay loop, player journey and acceptance criteria."
+    },
+    {
+      "name": "vr-docs",
+      "kind": "command",
+      "manual_only": false,
+      "description": "Update documentation from verified repository state."
+    },
+    {
+      "name": "vr-feature",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Implement a feature from approved requirements and acceptance criteria."
+    },
+    {
+      "name": "vr-optimize",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Profile and propose evidence-based VR performance improvements."
+    },
+    {
+      "name": "vr-plan",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Turn a VR game idea into scope, a GDD outline, risks and a phased plan."
+    },
+    {
+      "name": "vr-profiling-optimisation",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Profile a VR scene and make evidence-based optimisation proposals."
+    },
+    {
+      "name": "vr-release",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Prepare a release candidate, checklist, notes and artefact manifest. Distribution requires human approval."
+    },
+    {
+      "name": "vr-review",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Run independent code, design, security, performance and XR comfort reviews."
+    },
+    {
+      "name": "vr-scene",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Plan or implement scene and prefab changes."
+    },
+    {
+      "name": "vr-status",
+      "kind": "command",
+      "manual_only": false,
+      "description": "Report the current phase, tasks, blockers, risks, test evidence and next actions."
+    },
+    {
+      "name": "vr-test",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Run appropriate static, Edit Mode, Play Mode and build tests and report headset-only tests separately."
+    },
+    {
+      "name": "vr-xr-setup",
+      "kind": "command",
+      "manual_only": true,
+      "description": "Inspect or configure OpenXR, XR Origin, input actions and controller profiles for PC VR."
+    },
+    {
+      "name": "windows-build-packaging",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Create and package a reproducible Windows x64 PC VR build."
+    },
+    {
+      "name": "world-space-ui-vr",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Build readable, comfortable world-space UI that is operable with VR controllers."
+    },
+    {
+      "name": "xr-controller-input",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Create and verify action-based XR controller input with the Input System."
+    },
+    {
+      "name": "xr-grab-interactable",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Implement grab and interactable objects with the XR Interaction Toolkit."
+    },
+    {
+      "name": "xr-locomotion-comfort",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Design and implement comfortable VR locomotion and turning."
+    },
+    {
+      "name": "xr-origin-openxr-setup",
+      "kind": "task-skill",
+      "manual_only": false,
+      "description": "Set up or verify XR Origin, XR Plug-in Management and OpenXR for Windows PC VR with an Oculus Rift CV1."
+    }
+  ],
+  "hooks": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "script": ".claude/hooks/post_tool_use.py",
+      "timeout_seconds": 10
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash|PowerShell|Read|Edit|Write",
+      "script": ".claude/hooks/pre_tool_use.py",
+      "timeout_seconds": 10
+    },
+    {
+      "event": "SessionStart",
+      "matcher": "startup|resume|clear",
+      "script": ".claude/hooks/session_start.py",
+      "timeout_seconds": 10
+    },
+    {
+      "event": "Stop",
+      "matcher": "*",
+      "script": ".claude/hooks/stop_check.py",
+      "timeout_seconds": 15
+    },
+    {
+      "event": "SubagentStop",
+      "matcher": "*",
+      "script": ".claude/hooks/stop_check.py",
+      "timeout_seconds": 15
+    },
+    {
+      "event": "UserPromptSubmit",
+      "matcher": "*",
+      "script": ".claude/hooks/user_prompt_submit.py",
+      "timeout_seconds": 10
+    }
+  ],
+  "permissions": {
+    "default_mode": "default",
+    "allow_rules": 19,
+    "ask_rules": 29,
+    "deny_rules": 30
+  },
+  "mcp_servers_enabled_in_project": [],
+  "mcp_note": "No MCP server is enabled by default. See docs/mcp/mcp-catalogue.md."
+}

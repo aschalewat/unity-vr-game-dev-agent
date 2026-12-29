@@ -294,6 +294,52 @@ def check_settings():
     ok("settings.json permissions are least-privilege")
 
 
+def check_hooks_and_ci():
+    p = os.path.join(ROOT, ".claude", "settings.json")
+    s = json.loads(read(p))
+    n = 0
+    for event, groups in s.get("hooks", {}).items():
+        for g in groups:
+            if event in ("PreToolUse", "PostToolUse") and g.get("matcher") in (None, "", "*"):
+                err("settings.json: %s hook must have a narrow matcher" % event)
+            for h in g.get("hooks", []):
+                n += 1
+                if h.get("type") != "command":
+                    err("settings.json: unexpected hook type in %s" % event)
+                if not isinstance(h.get("timeout"), int) or h["timeout"] > 60:
+                    err("settings.json: hook in %s needs a timeout of 60 s or less" % event)
+                if h.get("command") in ("sh", "bash", "powershell", "pwsh", "cmd"):
+                    err("settings.json: hooks must use exec form with a script, not a shell (%s)" % event)
+                for a in h.get("args", []):
+                    if a.startswith("${CLAUDE_PROJECT_DIR}/"):
+                        if not os.path.isfile(os.path.join(ROOT, a[len("${CLAUDE_PROJECT_DIR}/"):])):
+                            err("settings.json: hook script missing: %s" % a)
+    if n and not os.path.isfile(os.path.join(ROOT, ".claude", "hooks", "tests", "test_hooks.py")):
+        err("hooks configured but .claude/hooks/tests/test_hooks.py is missing")
+    ok("hook configuration checked: %d hook(s)" % n)
+    wf = os.path.join(ROOT, ".github", "workflows")
+    m = 0
+    if os.path.isdir(wf):
+        for fn in sorted(os.listdir(wf)):
+            for line in read(os.path.join(wf, fn)).split("\n"):
+                mm = re.match(r"\s*-?\s*uses:\s*(\S+)", line)
+                if mm:
+                    m += 1
+                    if not re.search(r"@[0-9a-f]{40}$", mm.group(1)):
+                        err(".github/workflows/%s: action not pinned to a commit SHA: %s" % (fn, mm.group(1)))
+    ok("workflow action pinning checked: %d action(s)" % m)
+    if os.path.isfile(os.path.join(ROOT, ".mcp.json")):
+        mj = json.loads(read(os.path.join(ROOT, ".mcp.json")))
+        for name, cfg in mj.get("mcpServers", {}).items():
+            blob = json.dumps(cfg)
+            for val in re.findall(r'"(?:Authorization|[A-Z_]*(?:TOKEN|KEY|SECRET)[A-Z_]*)":\s*"([^"]*)"', blob):
+                if val and "${" not in val:
+                    err(".mcp.json: server %s has a literal credential value" % name)
+        ok(".mcp.json servers checked: %d" % len(mj.get("mcpServers", {})))
+    else:
+        ok("no .mcp.json (no project MCP servers enabled)")
+
+
 def main():
     check_json()
     agent_names = check_agents()
@@ -304,6 +350,7 @@ def main():
     check_text_hygiene()
     check_local_settings_not_committed()
     check_settings()
+    check_hooks_and_ci()
     for c in checks:
         print("ok   " + c)
     for e in errors:
