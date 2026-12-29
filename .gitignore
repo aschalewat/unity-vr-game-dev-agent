@@ -1,0 +1,47 @@
+# Local Claude Code state and secrets
+.claude/settings.local.json
+.claude/*.local.*
+.claude/logs/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+credentials*.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.pyc
+
+# Unity (applies to UnityProject/)
+UnityProject/[Ll]ibrary/
+UnityProject/[Tt]emp/
+UnityProject/[Oo]bj/
+UnityProject/[Bb]uild/
+UnityProject/[Bb]uilds/
+UnityProject/[Ll]ogs/
+UnityProject/[Uu]ser[Ss]ettings/
+UnityProject/.vs/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/*.slnx
+UnityProject/*.pidb
+UnityProject/*.booproj
+UnityProject/*.svd
+UnityProject/*.unityproj
+UnityProject/*.apk
+UnityProject/*.aab
+UnityProject/*.keystore
+UnityProject/MemoryCaptures/
+UnityProject/Recordings/
