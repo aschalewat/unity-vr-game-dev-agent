@@ -1,0 +1,39 @@
+{
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/*.meta": true,
+    "**/Library": true,
+    "**/Temp": true,
+    "**/Logs": true,
+    "**/obj": true,
+    "**/UserSettings": true,
+    "**/MemoryCaptures": true,
+    "**/*.csproj": true,
+    "**/*.sln": true
+  },
+  "files.watcherExclude": {
+    "**/Library/**": true,
+    "**/Temp/**": true,
+    "**/Logs/**": true,
+    "**/obj/**": true,
+    "**/Builds/**": true
+  },
+  "search.exclude": {
+    "**/Library": true,
+    "**/Temp": true,
+    "**/Logs": true,
+    "**/obj": true,
+    "**/Builds": true,
+    "**/*.meta": true
+  },
+  "files.associations": {
+    "*.asmdef": "json",
+    "*.asmref": "json",
+    "*.shader": "hlsl",
+    "*.cginc": "hlsl",
+    "*.compute": "hlsl"
+  },
+  "files.eol": "\n",
+  "editor.formatOnSave": false,
+  "dotnet.defaultSolution": "disable"
+}
