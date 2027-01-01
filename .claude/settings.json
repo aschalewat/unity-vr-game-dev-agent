@@ -1,0 +1,178 @@
+{
+    "permissions":  {
+                        "defaultMode":  "default",
+                        "allow":  [
+                                      "Read",
+                                      "Glob",
+                                      "Grep",
+                                      "Bash(git status)",
+                                      "Bash(git status *)",
+                                      "Bash(git diff)",
+                                      "Bash(git diff *)",
+                                      "Bash(git log *)",
+                                      "Bash(git branch)",
+                                      "Bash(git branch --show-current)",
+                                      "PowerShell(git status)",
+                                      "PowerShell(git status *)",
+                                      "PowerShell(git diff)",
+                                      "PowerShell(git diff *)",
+                                      "PowerShell(git log *)",
+                                      "Bash(python scripts/validate-workspace.py)",
+                                      "Bash(python scripts/validate-workspace.py *)",
+                                      "PowerShell(python scripts/validate-workspace.py)",
+                                      "PowerShell(python scripts/validate-workspace.py *)"
+                                  ],
+                        "ask":  [
+                                    "Edit",
+                                    "Write",
+                                    "Bash(git add *)",
+                                    "Bash(git commit *)",
+                                    "Bash(git push *)",
+                                    "Bash(git checkout *)",
+                                    "Bash(git switch *)",
+                                    "Bash(git merge *)",
+                                    "Bash(git rebase *)",
+                                    "PowerShell(git add *)",
+                                    "PowerShell(git commit *)",
+                                    "PowerShell(git push *)",
+                                    "PowerShell(git checkout *)",
+                                    "PowerShell(git switch *)",
+                                    "PowerShell(git merge *)",
+                                    "PowerShell(git rebase *)",
+                                    "Bash(npm install *)",
+                                    "Bash(pip install *)",
+                                    "Bash(dotnet add *)",
+                                    "PowerShell(npm install *)",
+                                    "PowerShell(pip install *)",
+                                    "PowerShell(dotnet add *)",
+                                    "Bash(curl *)",
+                                    "PowerShell(Invoke-WebRequest *)",
+                                    "PowerShell(Invoke-RestMethod *)",
+                                    "WebFetch",
+                                    "WebSearch",
+                                    "Bash(gh *)",
+                                    "PowerShell(gh *)"
+                                ],
+                        "deny":  [
+                                     "Read(./.env)",
+                                     "Read(./.env.*)",
+                                     "Read(./secrets/**)",
+                                     "Read(**/*.pem)",
+                                     "Read(**/*.key)",
+                                     "Read(**/*.pfx)",
+                                     "Read(**/*.p12)",
+                                     "Read(**/credentials*.json)",
+                                     "Read(./.claude/settings.local.json)",
+                                     "Edit(./.claude/settings.local.json)",
+                                     "Write(./.claude/settings.local.json)",
+                                     "Bash(git push --force*)",
+                                     "Bash(git push -f *)",
+                                     "Bash(git reset --hard*)",
+                                     "Bash(git clean *)",
+                                     "PowerShell(git push --force*)",
+                                     "PowerShell(git push -f *)",
+                                     "PowerShell(git reset --hard*)",
+                                     "PowerShell(git clean *)",
+                                     "Bash(rm -rf *)",
+                                     "Bash(rm -r *)",
+                                     "PowerShell(Remove-Item *-Recurse*)",
+                                     "PowerShell(rd /s *)",
+                                     "PowerShell(rmdir /s *)",
+                                     "PowerShell(Format-Volume *)",
+                                     "PowerShell(Clear-Disk *)",
+                                     "Bash(curl * | sh)",
+                                     "Bash(curl * | bash)",
+                                     "PowerShell(iex *)",
+                                     "PowerShell(Invoke-Expression *)"
+                                 ]
+                    },
+    "hooks":  {
+                  "SessionStart":  [
+                                       {
+                                           "hooks":  [
+                                                         {
+                                                             "args":  [
+                                                                          "${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.py"
+                                                                      ],
+                                                             "command":  "python",
+                                                             "timeout":  10,
+                                                             "type":  "command"
+                                                         }
+                                                     ],
+                                           "matcher":  "startup|resume|clear"
+                                       }
+                                   ],
+                  "UserPromptSubmit":  [
+                                           {
+                                               "hooks":  [
+                                                             {
+                                                                 "args":  [
+                                                                              "${CLAUDE_PROJECT_DIR}/.claude/hooks/user_prompt_submit.py"
+                                                                          ],
+                                                                 "command":  "python",
+                                                                 "timeout":  10,
+                                                                 "type":  "command"
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                  "PreToolUse":  [
+                                     {
+                                         "hooks":  [
+                                                       {
+                                                           "args":  [
+                                                                        "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre_tool_use.py"
+                                                                    ],
+                                                           "command":  "python",
+                                                           "timeout":  10,
+                                                           "type":  "command"
+                                                       }
+                                                   ],
+                                         "matcher":  "Bash|PowerShell|Read|Edit|Write"
+                                     }
+                                 ],
+                  "PostToolUse":  [
+                                      {
+                                          "hooks":  [
+                                                        {
+                                                            "args":  [
+                                                                         "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_tool_use.py"
+                                                                     ],
+                                                            "command":  "python",
+                                                            "timeout":  10,
+                                                            "type":  "command"
+                                                        }
+                                                    ],
+                                          "matcher":  "Edit|Write"
+                                      }
+                                  ],
+                  "Stop":  [
+                               {
+                                   "hooks":  [
+                                                 {
+                                                     "args":  [
+                                                                  "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_check.py"
+                                                              ],
+                                                     "command":  "python",
+                                                     "timeout":  15,
+                                                     "type":  "command"
+                                                 }
+                                             ]
+                               }
+                           ],
+                  "SubagentStop":  [
+                                       {
+                                           "hooks":  [
+                                                         {
+                                                             "args":  [
+                                                                          "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_check.py"
+                                                                      ],
+                                                             "command":  "python",
+                                                             "timeout":  15,
+                                                             "type":  "command"
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+              }
+}
